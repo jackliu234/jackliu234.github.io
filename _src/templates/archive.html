@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="archive">
+  {% for year, items in years %}
+  <h2 class="archive-year">{{ year }}</h2>
+  <ul class="post-index">
+    {% for e in items %}
+    <li><span class="post-date">{{ e.label }}</span><a class="post-title-link" href="{{ e.url }}">{{ e.title | safe }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</div>
+{% endblock %}

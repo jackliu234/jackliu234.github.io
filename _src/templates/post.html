@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ page.plain_title }} · {{ site.title }}{% endblock %}
+{% block description %}{{ page.description or (page.plain_title ~ " - " ~ site.author) }}{% endblock %}
+{% block content %}
+<article class="post">
+  <h1 class="post-title">{{ page.title | safe }}</h1>
+  <div class="post-info">
+    <time datetime="{{ page.date.isoformat() }}">{{ page.date | fmt }}</time>
+  </div>
+  <div class="post-content">
+    {{ page.body_html | safe }}
+  </div>
+</article>
+{% endblock %}

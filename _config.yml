@@ -1,0 +1,4 @@
+# The site is pre-built by _src/build.py (see README.md); Jekyll only copies the files through.
+# Folders starting with "_" (including _src, the site's source) are never published.
+exclude:
+  - README.md

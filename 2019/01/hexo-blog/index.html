@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide to Create A Blog With Hexo · rliu6.net</title>
+  <meta name="description" content="Guide to Create A Blog With Hexo - Rongjia Liu">
+  <!-- the cat; ?v= forces browsers to refetch when the icon changes (bump it after replacing the files) -->
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="/favicon.png?v=2">
+  <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="rliu6.net">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo-link" href="/" title="rliu6.net"><img src="/favicon.png" alt="rliu6.net" width="28" height="28"></a>
+      <nav class="nav">
+        <a class="nav-link" href="/">Blog</a>
+        <a class="icon-btn about-link" href="/about/" aria-label="About" title="About">
+          <svg viewBox="3 2.5 18 19.5" aria-hidden="true"><circle fill="currentColor" cx="12" cy="7" r="4.5"/><path fill="currentColor" d="M3 22a9 9 0 0 1 18 0z"/></svg>
+        </a>
+        <a class="icon-btn cat-link" href="/cat/" aria-label="Cat" title="Cat">
+          <svg viewBox="3 2.5 18 18.5" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.5 3l5.6 4.3a10 10 0 0 1 5.8 0L20.5 3l.2 9.5A8.7 8.3 0 0 1 3.3 12.5zM9 11.6a1.3 1.5 0 1 0 0 3 1.3 1.5 0 1 0 0-3zm6 0a1.3 1.5 0 1 0 0 3 1.3 1.5 0 1 0 0-3z"/></svg>
+        </a>
+        <form class="search-box" id="search-box" role="search" action="/" autocomplete="off">
+          <button class="icon-btn search-toggle" id="search-toggle" type="button" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search-input">
+            <svg viewBox="2 2 19.71 19.71" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+          </button>
+          <input type="search" id="search-input" name="q" placeholder="Search" aria-label="Search posts" tabindex="-1">
+        </form>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch between dark and light" title="Dark / light">
+          <svg class="icon-moon" viewBox="3 3 18 18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg class="icon-sun" viewBox="2 2 20 20" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.93 4.93l2.83 1.42-1.41 1.41-1.42-2.83zm14.14 14.14-2.83-1.42 1.41-1.41 1.42 2.83zM4.93 19.07l1.42-2.83 1.41 1.41-2.83 1.42zM19.07 4.93l-1.42 2.83-1.41-1.41 2.83-1.42z"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main class="container" id="main">
+      <div class="search-panel" id="search-panel" hidden>
+        <p class="search-status" id="search-status"></p>
+        <ol class="search-results" id="search-results"></ol>
+      </div>
+<article class="post">
+  <h1 class="post-title">Guide to Create A Blog With Hexo</h1>
+  <div class="post-info">
+    <time datetime="2019-01-19">January 19, 2019</time>
+  </div>
+  <div class="post-content">
+    <p><a href="https://hexo.io">Hexo</a> is a powerful tool to set up your own web space with flexibility and control.</p>
+<h1 id="getting-started">Getting Started</h1>
+<p>Install git if you have not already done so. Enter the command below and it will prompt an installation on Mac:</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>git<span class="w"> </span>--version
+</code></pre></div>
+</code></pre>
+<p>Install <a href="https://github.com/creationix/nvm">nvm</a> (node version manager):</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>curl<span class="w"> </span>-o-<span class="w"> </span>https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+</code></pre></div>
+</code></pre>
+<p>Once nvm is installed, restart the Terminal.app and install node.js:</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>nvm<span class="w"> </span>install<span class="w"> </span>stable
+</code></pre></div>
+</code></pre>
+<p>Finally, install Hexo with <a href="https://www.npmjs.com">npm</a> (node.js package manager):</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>hexo-cli
+</code></pre></div>
+</code></pre>
+<p>Now you are all set to start creating your first Hexo project.</p>
+<h1 id="initiate-hexo-create-blog-post-on-local-server">Initiate Hexo, Create Blog Post On Local Server</h1>
+<p>First create a root directory for your Hexo project. For me, I created my root directory as a folder called &quot;Hexo&quot; two levels under my home directory (User/username/Documents/Hexo). Initiate Hexo:</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Documents/Hexo
+$<span class="w"> </span>hexo<span class="w"> </span>init
+</code></pre></div>
+</code></pre>
+<p>Creating your first blog is simple. Run command <code>hexo new &lt;article name&gt;</code> and your first blog post will appear as a markdown file under  <code>/source/_post/</code>. Edit the markdown file with <a href="https://atom.io">Atom</a> (or your favorite text editor).</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>hexo<span class="w"> </span>new<span class="w"> </span>&lt;article<span class="w"> </span>name&gt;
+</code></pre></div>
+</code></pre>
+<p>You can also create a new webpage in your Hexo project. Run command <code>hexo new page &lt;page name&gt;</code> and a folder with an <code>index.md</code> markdown file will be created under <code>/source/</code>.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>hexo<span class="w"> </span>new<span class="w"> </span>page<span class="w"> </span>&lt;page<span class="w"> </span>name&gt;
+</code></pre></div>
+</code></pre>
+<p>To view your blog, enter the <code>hexo server</code> command to fire up a local server which displays your website. Enter <code>0.0.0.0:4000</code> into your Safari address bar, and your website should be displayed with your first blog post just created above. Note that you can modify your blog post in the markdown file and see instantaneous update on the local server</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>hexo<span class="w"> </span>server
+</code></pre></div>
+</code></pre>
+<h1 id="deploy-your-blog-to-github">Deploy Your Blog To GitHub</h1>
+<p>First <a href="https://pages.github.com">create</a> a github repository under <code>www.github.com/&lt;username&gt;/&lt;username&gt;.github.io</code>. Then initiate git under your Hexo project directory.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Documents/Hexo
+$<span class="w"> </span>git<span class="w"> </span>init
+</code></pre></div>
+</code></pre>
+<p>Note: At some point, if you accidentally ran <code>git init</code> in your home directory (as oppose to your Hexo project directory). This caused the &quot;git:(master)&quot; to always appear in your terminal prompt and slow things down dramatically. The solution is to execute this command to delete the erroenous Git repository.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>~/.git
+</code></pre></div>
+</code></pre>
+<p>Install package <code>hexo-deploy-git</code>:</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>hexo-deployer-git<span class="w"> </span>--save
+</code></pre></div>
+</code></pre>
+<p>Open the <code>_config.yml</code> file under your Hexo directory with <a href="https://atom.io">Atom</a>. Update the <code>deploy: </code> section as follow:</p>
+<pre><code><div class="highlight"><pre><code>deploy:
+  type: git
+  repository: https://github.com/&lt;username&gt;/&lt;username&gt;.github.io
+  branch: master
+</code></pre></div>
+</code></pre>
+<p>Now deploy your new blogpost. Use <code>--watch</code> to monitor progress.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>hexo<span class="w"> </span>generate<span class="w"> </span>--watch
+$<span class="w"> </span>hexo<span class="w"> </span>deploy
+</code></pre></div>
+</code></pre>
+<p>or simply</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>hexo<span class="w"> </span>g
+$<span class="w"> </span>hexo<span class="w"> </span>d
+</code></pre></div>
+</code></pre>
+<p>The command <code>hexo generate</code> generate html files each blog posts from the markdown files, as well as  a bunch of other essential files such as blog theme. It then save all these files in the <code>hexo/public</code> directory. The <code>hexo deploy</code> command deploys and pushes the content from the <code>hexo/public</code> directory to the repository (i.e. the master branch, as specified above in the <code>_config.yml</code> file). Now go to <code>http://&lt;username&gt;.github.io</code> to the blog.</p>
+<h1 id="use-your-own-domain-name">Use Your Own Domain Name</h1>
+<p>We access information online through domain names, like www.something.com. However, Web browsers interact through Internet Protocol (IP) addresses. <code>DNS servers</code>, or Domain Name System servers, translates domain names to IP addresses so browsers can load Internet resources.</p>
+<p>The <code>A record</code> maps a name to one or more IP addresses when the IP are known and stable. It is a <strong>one-to-many</strong> relationship. The <code>CNAME record</code>, or canoical name, maps a name to another name. It should only be used when there are no other records on that name. It is a <strong>one-to-one</strong> relationship. The <code>ALIAS record</code> maps a name to another name, but can coexist with other records on that name. It is a <strong>many-to-one</strong> relationship.</p>
+<hr />
+<p>Now, we have already set up a website, i.e. <code>&lt;username&gt;.github.io</code>, and we want to <strong>map</strong> our  purchased domain name, e.g. www.something.com to the <code>&lt;username&gt;.github.io</code> site. So every time I enter www.something.com, it shows <code>&lt;username&gt;.github.io</code> on my browser. Hence, what we would like is to create a <code>CNAME record</code> to for our purchased domain name.</p>
+<p>To start, we need to first purchased a domain name, and then modify (through domain seller's web-based interface) the <code>A record</code> to point to each of the following four GitHub servers:</p>
+<pre><code><div class="highlight"><pre><code>185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+</code></pre></div>
+</code></pre>
+<p>Next, we update the <code>CNAME</code> record of the purchased domain to point to <code>&lt;username&gt;.github.io</code> (through domain seller's web-based interface).</p>
+<p>Note that you can check your DNS records with terminal command <code>dig</code>, or &quot;domain information groper&quot;, which can query DNS servers. You can additional <code>+</code> command to filter on information gathered.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>dig<span class="w"> </span>www.something.com
+</code></pre></div>
+</code></pre>
+<p>or</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>$<span class="w"> </span>dig<span class="w"> </span>www.something.com<span class="w"> </span>+short
+$<span class="w"> </span>dig<span class="w"> </span>www.something.com<span class="w"> </span>MX
+$<span class="w"> </span>dig<span class="w"> </span>www.something.com<span class="w"> </span>+nocmd<span class="w"> </span>+nostats<span class="w"> </span>+noquestion
+</code></pre></div>
+</code></pre>
+<hr />
+<p>Now we create a file called &quot;CNAME&quot;, which containing a single line of your purhased domain name. We store this &quot;CNAME&quot; file in the public folder of your Hexo project directory. This step is important because the <code>hexo depoloy</code> command pushes the content of the public folder (including the CNAME file) to your git repository. This &quot;CNAME&quot; file ensures that the blog is published in your specified purchased domain, as oppose to the domain &quot;https://<username>.github.io&quot;.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code><span class="nb">cd</span><span class="w"> </span>Dcouments/hexo/public
+<span class="nb">echo</span><span class="w"> </span>www.something.com<span class="w"> </span>&gt;<span class="w"> </span>CNAME
+</code></pre></div>
+</code></pre>
+<p>Next, go to <code>_config.yml</code>, and update the following:</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>url:<span class="w"> </span>http://www.something.com
+root:<span class="w"> </span>/
+</code></pre></div>
+</code></pre>
+<hr />
+<p>Finally we can now generate and deploy Hexo once again. Our blog should now be published and viewable on www.something.com.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>hexo<span class="w"> </span>g
+hexo<span class="w"> </span>d
+</code></pre></div>
+</code></pre>
+<h1 id="setting-shortcuts-for-hexo-command">Setting Shortcuts For Hexo Command</h1>
+<p>Run these three command to create and load the shell dotfiles: <code>.bash_profile</code>, <code>.bash_prompt</code> and <code>.aliases</code>.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code>curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/donnemartin/dev-setup/master/.bash_profile
+curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/donnemartin/dev-setup/master/.bash_prompt
+curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/donnemartin/dev-setup/master/.aliases
+</code></pre></div>
+</code></pre>
+<p>Open up the aliases file <code>$ atom ~/.aliases</code> and add shortcuts for your hexo routine.</p>
+<pre><code class="language-bash"><div class="highlight" data-lang="bash"><pre><code><span class="nb">alias</span><span class="w"> </span><span class="nv">h</span><span class="o">=</span><span class="s2">"cd Documents/Hexo&amp;&amp;atom ."</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">hs</span><span class="o">=</span><span class="s2">"cd&amp;&amp;cd Documents/Hexo&amp;&amp;hexo g &amp;&amp; hexo s"</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">hd</span><span class="o">=</span><span class="s2">"cd&amp;&amp;cd Documents/Hexo&amp;&amp;hexo g &amp;&amp; hexo d"</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">hcs</span><span class="o">=</span><span class="s2">"hexo clean&amp;&amp;hexo g&amp;&amp;cd public&amp;&amp;echo 'jackliu234.com' &gt; CNAME&amp;&amp;hexo g &amp;&amp; hexo s"</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">hcd</span><span class="o">=</span><span class="s2">"hexo clean&amp;&amp;hexo g&amp;&amp;cd public&amp;&amp;echo 'jackliu234.com' &gt; CNAME&amp;&amp;hexo g &amp;&amp; hexo d"</span>
+</code></pre></div>
+</code></pre>
+<h1 id="creating-a-tags-page-for-apollo">Creating a Tags Page for Apollo</h1>
+<p>Recently I updated my hexo theme, and as much as I love some of the perks in NexT (e.g. index side bar), I eventually decided to publish with a more simplistic design. I spent quite some time these two days to iron out the kinks during the transition to a cleaner, Apollo-based theme. I have uploaded my fully customized theme, named <code>arctic</code>, on <a href="https://github.com/jackliu234/hexo-theme-apollo">github</a>. In this post I will discuss a solution for creating a customized tags page.</p>
+<h2 id="creating-the-tags-page">Creating the Tags Page</h2>
+<p>The original <a href="https://github.com/pinggod/hexo-theme-apollo">Apollo</a> theme does not come with a tags layout. Though you can create a tags directory with built-in hexo command <code>hexo new page tags</code>, you have to create your own tags layout file in the <code>themmes/layout</code> directory. Most layouts suggested on the web are only showing the tags in the tags page, with links to another page which shows the articles, such as this <a href="http://aiellochan.com/categories/">blog</a> and his <a href="https://github.com/AielloChan/hexo-theme-apolloc">implementation</a>. I actually wanted to show the articles on the same page under each tags. Now the tags page looks like this:</p>
+<p><img src="apollo-tags-page.png" alt="The tags page" /></p>
+<p>Here a few simple steps to follow:</p>
+<h3 id="step-1">Step 1</h3>
+<p>In <code>themes/layout/mixins/post.jade</code> add in the following codes directly below any existing code.</p>
+<pre><code class="language-js"><div class="highlight" data-lang="js"><pre><code><span class="c1">//- Tags Page</span>
+<span class="nx">mixin</span><span class="w"> </span><span class="nx">tagList</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">archive</span>
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="nx">site</span><span class="p">.</span><span class="nx">tags</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Math'</span>
+<span class="w">                </span><span class="nx">h2</span><span class="p">.</span><span class="nx">archive</span><span class="o">-</span><span class="nx">year</span><span class="o">!=</span><span class="w"> </span><span class="nx">__</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="nx">site</span><span class="p">.</span><span class="nx">tags</span><span class="p">.</span><span class="nx">findOne</span><span class="p">({</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">}).</span><span class="nx">posts</span><span class="p">.</span><span class="nx">sort</span><span class="p">(</span><span class="s1">'date'</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="p">.</span><span class="nx">post</span><span class="o">-</span><span class="nx">item</span>
+<span class="w">                            </span><span class="o">+</span><span class="nx">postInfo</span><span class="p">(</span><span class="nx">item</span><span class="p">)</span>
+<span class="w">                            </span><span class="nx">a</span><span class="p">.</span><span class="nx">post</span><span class="o">-</span><span class="nx">title</span><span class="o">-</span><span class="nx">link</span><span class="p">(</span><span class="nx">href</span><span class="o">=</span><span class="w"> </span><span class="nx">url_for</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">path</span><span class="p">))</span>
+<span class="w">                                </span><span class="o">!=</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">title</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="p">})</span>
+
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="nx">site</span><span class="p">.</span><span class="nx">tags</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Tech'</span>
+<span class="w">                </span><span class="nx">h2</span><span class="p">.</span><span class="nx">archive</span><span class="o">-</span><span class="nx">year</span><span class="o">!=</span><span class="w"> </span><span class="nx">__</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="nx">site</span><span class="p">.</span><span class="nx">tags</span><span class="p">.</span><span class="nx">findOne</span><span class="p">({</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">}).</span><span class="nx">posts</span><span class="p">.</span><span class="nx">sort</span><span class="p">(</span><span class="s1">'date'</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="p">.</span><span class="nx">post</span><span class="o">-</span><span class="nx">item</span>
+<span class="w">                            </span><span class="o">+</span><span class="nx">postInfo</span><span class="p">(</span><span class="nx">item</span><span class="p">)</span>
+<span class="w">                            </span><span class="nx">a</span><span class="p">.</span><span class="nx">post</span><span class="o">-</span><span class="nx">title</span><span class="o">-</span><span class="nx">link</span><span class="p">(</span><span class="nx">href</span><span class="o">=</span><span class="w"> </span><span class="nx">url_for</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">path</span><span class="p">))</span>
+<span class="w">                                </span><span class="o">!=</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">title</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="p">})</span>
+
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="nx">site</span><span class="p">.</span><span class="nx">tags</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Travel'</span>
+<span class="w">                </span><span class="nx">h2</span><span class="p">.</span><span class="nx">archive</span><span class="o">-</span><span class="nx">year</span><span class="o">!=</span><span class="w"> </span><span class="nx">__</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="nx">site</span><span class="p">.</span><span class="nx">tags</span><span class="p">.</span><span class="nx">findOne</span><span class="p">({</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">}).</span><span class="nx">posts</span><span class="p">.</span><span class="nx">sort</span><span class="p">(</span><span class="s1">'date'</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="p">.</span><span class="nx">post</span><span class="o">-</span><span class="nx">item</span>
+<span class="w">                            </span><span class="o">+</span><span class="nx">postInfo</span><span class="p">(</span><span class="nx">item</span><span class="p">)</span>
+<span class="w">                            </span><span class="nx">a</span><span class="p">.</span><span class="nx">post</span><span class="o">-</span><span class="nx">title</span><span class="o">-</span><span class="nx">link</span><span class="p">(</span><span class="nx">href</span><span class="o">=</span><span class="w"> </span><span class="nx">url_for</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">path</span><span class="p">))</span>
+<span class="w">                                </span><span class="o">!=</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">title</span>
+<span class="w">                </span><span class="o">-</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="o">-</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div>
+</code></pre>
+<p>The command <code>site.tags.findOne({name: t.name})</code> returns a <a href="https://github.com/hexojs/warehouse">warehouse</a> object created by the developers of Hexo.</p>
+<h3 id="step-2">Step 2</h3>
+<p>Under <code>themes/apollo/layout/</code> create a file named <code>tags.jade</code> with the following code.</p>
+<pre><code class="language-js"><div class="highlight" data-lang="js"><pre><code><span class="k">extends</span><span class="w"> </span><span class="nx">partial</span><span class="o">/</span><span class="nx">layout</span>
+
+<span class="nx">block</span><span class="w"> </span><span class="nx">container</span>
+<span class="w">    </span><span class="nx">include</span><span class="w"> </span><span class="nx">mixins</span><span class="o">/</span><span class="nx">post</span>
+<span class="w">    </span><span class="o">+</span><span class="nx">tagList</span><span class="p">()</span>
+
+<span class="nx">block</span><span class="w"> </span><span class="nx">pagination</span>
+<span class="w">    </span><span class="nx">include</span><span class="w"> </span><span class="nx">mixins</span><span class="o">/</span><span class="nx">paginator</span>
+<span class="w">    </span><span class="o">+</span><span class="nx">home</span><span class="p">()</span>
+
+<span class="nx">block</span><span class="w"> </span><span class="nx">copyright</span>
+<span class="w">    </span><span class="nx">include</span><span class="w"> </span><span class="nx">partial</span><span class="o">/</span><span class="nx">copyright</span>
+</code></pre></div>
+</code></pre>
+<h3 id="step-3">Step 3</h3>
+<p>Configure your theme <code>.config.yml</code> file</p>
+<pre><code class="language-yml"><div class="highlight" data-lang="yml"><pre><code><span class="nt">menu</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">HOME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/</span>
+<span class="w">    </span><span class="nt">TAGS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/tags/</span>
+<span class="w">    </span><span class="nt">ABOUT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/about/</span>
+</code></pre></div>
+</code></pre>
+<p>Configure your site <code>.config.yml</code> file</p>
+<pre><code class="language-yml"><div class="highlight" data-lang="yml"><pre><code><span class="c1"># Directory</span>
+<span class="nt">tag_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tags</span>
+</code></pre></div>
+</code></pre>
+<p>Now run command line code <code>hexo new page tags</code> to create the tags page and <code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code> to deploy the change.</p>
+<br />
+Reference:
+* https://blessing.studio/get-hexo-posts-by-category-or-tag/
+<h1 id="dark-mode">Dark Mode</h1>
+<p>如果你的操作系统正在使用苹果的深色主题，那么恭喜你将能限时体验到此网站的深色模式。</p>
+<pre><code class="language-CSS"><div class="highlight" data-lang="css"><pre><code><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">prefers-color-scheme</span><span class="o">:</span><span class="w"> </span><span class="nt">dark</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">        </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#333333</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nt">a</span><span class="o">,</span><span class="w"> </span><span class="nt">a</span><span class="p">:</span><span class="nd">active</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="p">.</span><span class="nc">post-block</span><span class="w"> </span><span class="p">.</span><span class="nc">post-title</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nt">code</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">        </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#6190E8</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nt">pre</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#525252</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</code></pre>
+
+  </div>
+</article>
+    </main>
+  </div>
+  <div id="mask" hidden><img id="mask-image" alt=""></div>
+  <script src="/js/site.js" defer></script>
+  <script src="/js/search.js" defer></script>
+</body>
+</html>

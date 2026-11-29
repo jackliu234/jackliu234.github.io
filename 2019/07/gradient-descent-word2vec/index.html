@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient Descent and Word2Vec · rliu6.net</title>
+  <meta name="description" content="Gradient Descent and Word2Vec - Rongjia Liu">
+  <!-- the cat; ?v= forces browsers to refetch when the icon changes (bump it after replacing the files) -->
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="/favicon.png?v=2">
+  <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="rliu6.net">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo-link" href="/" title="rliu6.net"><img src="/favicon.png" alt="rliu6.net" width="28" height="28"></a>
+      <nav class="nav">
+        <a class="nav-link" href="/">Blog</a>
+        <a class="icon-btn about-link" href="/about/" aria-label="About" title="About">
+          <svg viewBox="3 2.5 18 19.5" aria-hidden="true"><circle fill="currentColor" cx="12" cy="7" r="4.5"/><path fill="currentColor" d="M3 22a9 9 0 0 1 18 0z"/></svg>
+        </a>
+        <a class="icon-btn cat-link" href="/cat/" aria-label="Cat" title="Cat">
+          <svg viewBox="3 2.5 18 18.5" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.5 3l5.6 4.3a10 10 0 0 1 5.8 0L20.5 3l.2 9.5A8.7 8.3 0 0 1 3.3 12.5zM9 11.6a1.3 1.5 0 1 0 0 3 1.3 1.5 0 1 0 0-3zm6 0a1.3 1.5 0 1 0 0 3 1.3 1.5 0 1 0 0-3z"/></svg>
+        </a>
+        <form class="search-box" id="search-box" role="search" action="/" autocomplete="off">
+          <button class="icon-btn search-toggle" id="search-toggle" type="button" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search-input">
+            <svg viewBox="2 2 19.71 19.71" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+          </button>
+          <input type="search" id="search-input" name="q" placeholder="Search" aria-label="Search posts" tabindex="-1">
+        </form>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch between dark and light" title="Dark / light">
+          <svg class="icon-moon" viewBox="3 3 18 18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg class="icon-sun" viewBox="2 2 20 20" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.93 4.93l2.83 1.42-1.41 1.41-1.42-2.83zm14.14 14.14-2.83-1.42 1.41-1.41 1.42 2.83zM4.93 19.07l1.42-2.83 1.41 1.41-2.83 1.42zM19.07 4.93l-1.42 2.83-1.41-1.41 2.83-1.42z"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main class="container" id="main">
+      <div class="search-panel" id="search-panel" hidden>
+        <p class="search-status" id="search-status"></p>
+        <ol class="search-results" id="search-results"></ol>
+      </div>
+<article class="post">
+  <h1 class="post-title">Gradient Descent and Word2Vec</h1>
+  <div class="post-info">
+    <time datetime="2019-07-29">July 29, 2019</time>
+  </div>
+  <div class="post-content">
+    <p><code>Gradient Descent</code> is an optimization method used in neural network, where the weight parameters <span class="math">\(\boldsymbol{w}\)</span> are updated recursively by subtracting a small percentage <span class="math">\(\alpha\)</span> of the gradient of the loss function <span class="math">\(\nabla \mathcal{L}\)</span>, in order to minimize the loss function.</p>
+<div class="math">\[ \boldsymbol{w}_i = \boldsymbol{w}_{i-1} - \alpha\nabla \mathcal{L}(\boldsymbol{w}_{i-1}) \]</div>
+<h1 id="gradient-descent">Gradient Descent</h1>
+<h2 id="mathematics">Mathematics</h2>
+<p>Let's prove that the gradient descent method would lead to smaller losses after each step. Without loss of generality, we assume that the initial weight parameter <span class="math">\(\boldsymbol{w}_0\)</span> is a two dimensional vector, <span class="math">\((x_0, y_0)\)</span>.</p>
+<p>Given a new vector <span class="math">\((x, y)\)</span> that are close to <span class="math">\((x_0, y_0)\)</span>, the Taylor series expansion of the loss function <span class="math">\(\mathcal{L}\)</span> can be approximated by the first-order partial derivatives only:</p>
+<div class="math">\[\begin{align} \mathcal{L}(x, y) &amp;= \mathcal{L}(x_0, y_0) + \dfrac{\partial\mathcal{L}(x_0, y_0)}{\partial x}(x - x_0) + \dfrac{\partial\mathcal{L}(x_0, y_0)}{\partial y}(y - y_0) \\
+&amp;= \mathcal{L}(x_0, y_0) + \nabla \mathcal{L}(x_0, y_0) \cdot (\Delta x, \Delta y) \end{align}\]</div>
+<p>Since we would like to find <span class="math">\(x\)</span> and <span class="math">\(y\)</span> that minimize <span class="math">\(\mathcal{L}(x, y)\)</span>, which is the same as minimizing the dot product above, with the constraint that <span class="math">\((x, y)\)</span> having close Eulidean distance to <span class="math">\((x_0, y_0)\)</span> in order to satisfy the Taylor approximation.</p>
+<div class="math">\[ |(\Delta x, \Delta y)| \leq \epsilon\]</div>
+<p>To achieve this we select the vector <span class="math">\((x, y)\)</span> such that:</p>
+<div class="math">\[ (\Delta x, \Delta y) = - \alpha \nabla \mathcal{L}(x_0, y_0) \text{, or simply} \\
+(x, y) = (x_0 - \alpha\cdot\dfrac{\partial\mathcal{L}(x_0, y_0)}{\partial x}, y_0 - \alpha\cdot\dfrac{\partial\mathcal{L}(x_0, y_0)}{\partial y})\]</div>
+<p>Given an <span class="math">\(\epsilon\)</span>, we choose <span class="math">\(\alpha\)</span> such that the above constraint is satisfied. We first maximize the dot product by choosing <span class="math">\((\Delta x, \Delta y)\)</span> that are parallel to the <span class="math">\(\nabla \mathcal{L}(x_0, y_0)\)</span>, and then add on the negative coefficient <span class="math">\(- \alpha\)</span> to turn the maximum into a minimum. We therefore have proved that <span class="math">\(\mathcal{L}(x, y)\)</span> will descend at each iteration provided that the loss function is differentiable and a sufficiently small <span class="math">\(\alpha\)</span> is used.</p>
+<h2 id="example">Example</h2>
+<p>Let's say we have a training set of 4 that maps three binary features to a binary response.<br />
+<div class="math">\[\begin{bmatrix}
+    0 &amp; 0 &amp; 1 \\
+    1 &amp; 1 &amp; 1 \\
+    1 &amp; 0 &amp; 1 \\
+    0 &amp; 1 &amp; 1
+\end{bmatrix} \rightarrow \begin{bmatrix}
+    0 \\
+    1 \\
+    1 \\
+    0 \\
+\end{bmatrix}\]</div>
+</p>
+<p>We first observe that the first feature has a 100% correlation with the response and can reasonably be used for future predictions. Now we construct a neural network to see if it can capture this relationship. First create a neural network class and randomly initialize three weights between <span class="math">\(-1\)</span> and <span class="math">\(1\)</span> for each feature.</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NeuralNetwork</span><span class="p">():</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>
+</code></pre></div>
+</code></pre>
+<p>Define the <code>sigmoid</code> activation function <span class="math">\(\sigma\)</span>:</p>
+<div class="math">\[ \hat{y} = \sigma(wx) = \dfrac{1}{1 + e^{-wx}} \]</div>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">))</span>
+</code></pre></div>
+</code></pre>
+<p>Define the loss function as the mean square error:</p>
+<div class="math">\[ \mathcal{L}(w) = (\hat{y} - y)^2 \]</div>
+<p>Calculate the gradient w.r.t. weights <span class="math">\(w\)</span>:</p>
+<div class="math">\[ \dfrac{\partial \mathcal{L}(w)}{\partial w} = 2(\hat{y} - y)\dfrac{\partial \hat{y}}{\partial w} = 2(\hat{y} - y) \ \hat{y}(1-\hat{y})\cdot x^T \]</div>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">gradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">y_hat</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">y_hat</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y_hat</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y_hat</span><span class="p">))))</span>
+</code></pre></div>
+</code></pre>
+<p>Forward and backward propogation.</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">forward_propogation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">backward_propogation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">10000</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+        <span class="n">y_hat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forward_propogation</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">-=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">y_hat</span><span class="p">)</span>
+</code></pre></div>
+</code></pre>
+<p>Testing our initial hypothesis.</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">nn</span> <span class="o">=</span> <span class="n">NeuralNetwork</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">random synoptic weights'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">backward_propogation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">weights after training'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">forward_propogation</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">output after training'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+</code></pre></div>
+</code></pre>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="n">random</span> <span class="n">synoptic</span> <span class="n">weights</span>
+<span class="p">[[</span><span class="o">-</span><span class="mf">0.16595599</span><span class="p">]</span>
+ <span class="p">[</span> <span class="mf">0.44064899</span><span class="p">]</span>
+ <span class="p">[</span><span class="o">-</span><span class="mf">0.99977125</span><span class="p">]]</span>
+
+<span class="n">weights</span> <span class="n">after</span> <span class="n">training</span>
+<span class="p">[[</span><span class="mf">10.38061249</span><span class="p">]</span>
+ <span class="p">[</span><span class="o">-</span><span class="mf">0.20642264</span><span class="p">]</span>
+ <span class="p">[</span><span class="o">-</span><span class="mf">4.98461681</span><span class="p">]]</span>
+
+<span class="n">output</span> <span class="n">after</span> <span class="n">training</span>
+<span class="p">[[</span><span class="mf">0.0067959</span> <span class="p">]</span>
+ <span class="p">[</span><span class="mf">0.99445652</span><span class="p">]</span>
+ <span class="p">[</span><span class="mf">0.99548577</span><span class="p">]</span>
+ <span class="p">[</span><span class="mf">0.00553541</span><span class="p">]]</span>
+</code></pre></div>
+</code></pre>
+<p>We can see that the neural network learns to put substantial weights on the first feature and makes very accurate predictions in-sample with <span class="math">\(10,000\)</span> iterations.</p>
+<h1 id="word2vec">Word2Vec</h1>
+<p>The <code>Word2Vec</code> is an iteration based <code>Natural Language Proceessing</code> (NLP) framework for learning word vectors, developed by Thomas Mikolov. For each word position <span class="math">\(t\)</span> in a large corpus of text <span class="math">\(T\)</span> we define a fixed window size <span class="math">\(m\)</span> and the likelihood function <span class="math">\(L(\theta)\)</span>:</p>
+<div class="math">\[ L(\theta) = \prod_{t=1}^T\prod_{j\in[-m, m] \neq 0} p(w_{t+j}|w_t;\theta)\]</div>
+<p>We define the <code>objective function</code> <span class="math">\(J(\theta)\)</span> as the average negative log-likelihood:</p>
+<div class="math">\[ J(\theta) = -\dfrac{1}{T}\log L(\theta) = -\dfrac{1}{T}\sum_{t=1}^T\sum_{j\in [-m, m]\neq 0} \log p(w_{t+j}|w_t;\theta)\]</div>
+<p>Say a word <span class="math">\(w_1\)</span> is more likely to appear together with <span class="math">\(w_2\)</span> than <span class="math">\(w_3\)</span>, we want to define a probability measure <span class="math">\(p\)</span> such that:</p>
+<div class="math">\[ p(w_2|w_1) &gt; p(w_3|w_1) \]</div>
+<p>We achieve this by creating two word vectors <span class="math">\(\textbf{v}_w\)</span> (center) and <span class="math">\(\textbf{u}_w\)</span> (outside) for each word <span class="math">\(w\)</span> and using the dot product to represent the similarity of two words. The we use the <code>softmax</code> function to transform the dot products into a probability measure. Note that a softmax function amplifies probabilities for the largest values while still assign some probabilities to smaller values.</p>
+<div class="math">\[ p(w_o|w_c) = \text{softmax}(\textbf{u}_{o}^T\textbf{v}_{c}) = \dfrac{\exp(\textbf{u}_{o}^T\textbf{v}_{c})}{\sum_{w\in\mathcal{W}}  \exp(\textbf{u}_{w}^T\textbf{v}_{c})}  \]</div>
+<h2 id="gradient-calculation">Gradient Calculation</h2>
+<p>We can now derive the gradient of the objective function. First look at <span class="math">\(\partial J(\theta)/\partial \textbf{v}_c\)</span>:</p>
+<div class="math">\[\begin{align}
+\dfrac{\partial J(\theta)}{\partial \textbf{v}_c} &amp;= -\dfrac{1}{T}\sum_{t=1}^T\sum_{j\in [-m, m]\neq 0} \dfrac{\partial}{\partial \textbf{v}_c}\log \dfrac{\exp(\textbf{u}_{o}^T\textbf{v}_{c})}{\sum_{w\in\mathcal{W}}  \exp(\textbf{u}_{w}^T\textbf{v}_{c})}
+\end{align}\]</div>
+<p>Looking at the derivative inside the double summation and use the fact that:</p>
+<div class="math">\[ \dfrac{\partial \textbf{x}^T\textbf{a}}{\partial \textbf{x}} = \dfrac{\partial \textbf{a}^T\textbf{x}}{\partial \textbf{x}} = a \]</div>
+<p>Therefore,</p>
+<div class="math">\[\begin{align}
+\dfrac{\partial J(t, j, \theta)}{\partial \textbf{v}_c} &amp;= \dfrac{\partial}{\partial \textbf{v}_c}\log \dfrac{\exp(\textbf{u}_{o}^T\textbf{v}_{c})}{\sum_{w\in\mathcal{W}}  \exp(\textbf{u}_{w}^T\textbf{v}_{c})} \\
+&amp;= \textbf{u}_o - \sum_{w\in\mathcal{W}} p(w|w_c)\textbf{u}_w \\
+\end{align}\]</div>
+<p>Computing the other derivative w.r.t. <span class="math">\(\textbf{u}_o\)</span></p>
+<div class="math">\[\begin{align}
+\dfrac{\partial J(t, j, \theta)}{\partial \textbf{u}_o} &amp;= \dfrac{\partial}{\partial \textbf{u}_o}\log \dfrac{\exp(\textbf{u}_{o}^T\textbf{v}_{c})}{\sum_{w\in\mathcal{W}}  \exp(\textbf{u}_{w}^T\textbf{v}_{c})} \\
+&amp;= \textbf{v}_c [1-  \dfrac{1}{\sum_{w\in\mathcal{W}}  \exp(\textbf{u}_{w}^T\textbf{v}_{c})}] \\
+\end{align}\]</div>
+<p>We used two vector for each word such that the optimization is easier. Eventually we average the two vectors for a given word. We can now use <code>gradient descent</code> to update the model parameters <span class="math">\(\theta\)</span>.</p>
+<div class="math">\[ \theta_{new} = \theta_{old} + \alpha \nabla_\theta J(\theta) \]</div>
+<p>Since <span class="math">\(\nabla_\theta J(\theta)\)</span> can be expensive to calculate for the entire corpus of text, we use <code>stochastic gradient descent</code> which updates <span class="math">\(\theta\)</span> with randomly selected samples of text.</p>
+<h2 id="example-1">Example</h2>
+<p><em><strong>requests</strong></em> Requests is a library for making HTTP requests in Python. <code>HTTP</code> functions as a <code>request–response protocol</code> in the client–server computing model. A web browser, for example, may be the client and an application running on a computer hosting a website may be the server.</p>
+<ul>
+<li>The client submits an HTTP request message to the server.</li>
+<li>The server, which provides resources such as HTML files and other content, or performs other functions on behalf of the client, returns a response message to the client. The response contains completion status information about the request and may also contain requested content in its message body.</li>
+</ul>
+<p>A <code>Uniform Resource Locator</code> (URL) is a reference to a web resource, typically includes a protocol (http), a hostname (www.website.com), and a file name (index.html).</p>
+<p><em><strong>bs4</strong></em> Beautiful Soup is a Python library for pulling data out of HTML and XML files, and it can work with a <code>parser</code> to provide functionality of navigating, searching, and modifying the parse tree. Both HTML and XML are markup languages designed for storing and transporting data.</p>
+<p><em><strong>re</strong></em> Provides regular expression matching operations.</p>
+<p><em><strong>nltk</strong></em> The Natural Language Toolkit is a Python platform for working with human language data. It provides interfaces to lexical resources as well as a suite of text processing libraries.</p>
+<p><em><strong>gensim</strong></em> Gensim is an open-source library for unsupervised topic modeling and natural language processing, using modern statistical machine learning.</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">bs4</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nltk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">stopwords</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gensim.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Word2Vec</span>
+
+<span class="n">url</span>      <span class="o">=</span> <span class="s1">'https://en.wikipedia.org/wiki/Python_(programming_language)'</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">content</span>
+<span class="n">soup</span>     <span class="o">=</span> <span class="n">bs4</span><span class="o">.</span><span class="n">BeautifulSoup</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s2">"lxml"</span><span class="p">)</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="s1">'p'</span><span class="p">)</span>
+<span class="n">raw_data</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">soup</span><span class="p">])</span>
+</code></pre></div>
+</code></pre>
+<p>Perform data cleaning and retain only key words from the parsed data.</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="n">data</span>  <span class="o">=</span> <span class="n">raw_data</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="n">data</span>  <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">'[^a-zA-Z]'</span><span class="p">,</span> <span class="s1">' '</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="n">data</span>  <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">,</span> <span class="s1">' '</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">nltk</span><span class="o">.</span><span class="n">word_tokenize</span><span class="p">(</span><span class="n">sentence</span><span class="p">)</span> <span class="k">for</span> <span class="n">sentence</span> <span class="ow">in</span> <span class="n">nltk</span><span class="o">.</span><span class="n">sent_tokenize</span><span class="p">(</span><span class="n">data</span><span class="p">)]</span>
+<span class="n">words</span> <span class="o">=</span> <span class="p">[[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stopwords</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="s1">'english'</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">))]</span>
+</code></pre></div>
+</code></pre>
+<p>Train Word2Vec model.</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="n">model</span> <span class="o">=</span> <span class="n">Word2Vec</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+</code></pre>
+<p>View the word vector for the word 'python':</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="s1">'python'</span><span class="p">]</span>
+</code></pre></div>
+</code></pre>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="n">array</span><span class="p">([</span> <span class="mf">0.00272543</span><span class="p">,</span>  <span class="mf">0.00044483</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.002916</span>  <span class="p">,</span> <span class="o">-</span><span class="mf">0.00091269</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0028646</span> <span class="p">,</span>
+        <span class="mf">0.00312438</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00202833</span><span class="p">,</span>  <span class="mf">0.00418179</span><span class="p">,</span>  <span class="mf">0.00512605</span><span class="p">,</span>  <span class="mf">0.00398485</span><span class="p">,</span>
+        <span class="mf">0.00383619</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00527396</span><span class="p">,</span>  <span class="mf">0.00136241</span><span class="p">,</span>  <span class="mf">0.00048289</span><span class="p">,</span>  <span class="mf">0.00393969</span><span class="p">,</span>
+        <span class="mf">0.00363039</span><span class="p">,</span>  <span class="mf">0.00516506</span><span class="p">,</span>  <span class="mf">0.00065952</span><span class="p">,</span>  <span class="mf">0.00279527</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00289068</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.0002257</span> <span class="p">,</span> <span class="o">-</span><span class="mf">0.00423192</span><span class="p">,</span>  <span class="mf">0.00389712</span><span class="p">,</span>  <span class="mf">0.00435556</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00169954</span><span class="p">,</span>
+        <span class="mf">0.00372895</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00204547</span><span class="p">,</span>  <span class="mf">0.00031502</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000558</span>  <span class="p">,</span>  <span class="mf">0.00302919</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00329071</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00445723</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00090491</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00073062</span><span class="p">,</span>  <span class="mf">0.0055988</span> <span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00180256</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00032414</span><span class="p">,</span>  <span class="mf">0.00129002</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00077443</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00511642</span><span class="p">,</span>
+        <span class="mf">0.00082947</span><span class="p">,</span>  <span class="mf">0.00207873</span><span class="p">,</span>  <span class="mf">0.00064075</span><span class="p">,</span>  <span class="mf">0.00320432</span><span class="p">,</span>  <span class="mf">0.00252466</span><span class="p">,</span>
+        <span class="mf">0.00165025</span><span class="p">,</span>  <span class="mf">0.00274325</span><span class="p">,</span>  <span class="mf">0.00557919</span><span class="p">,</span>  <span class="mf">0.00422611</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00348751</span><span class="p">,</span>
+        <span class="mf">0.00488516</span><span class="p">,</span>  <span class="mf">0.00238723</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0034958</span> <span class="p">,</span>  <span class="mf">0.00119023</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0009317</span> <span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00051728</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00448227</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00145251</span><span class="p">,</span>  <span class="mf">0.00098566</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00352017</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00017685</span><span class="p">,</span>  <span class="mf">0.00388307</span><span class="p">,</span>  <span class="mf">0.00305843</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00614224</span><span class="p">,</span>  <span class="mf">0.00319819</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.0038121</span> <span class="p">,</span>  <span class="mf">0.00025529</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00525783</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00364403</span><span class="p">,</span>  <span class="mf">0.00531866</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00040134</span><span class="p">,</span>  <span class="mf">0.00509736</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00279795</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00520586</span><span class="p">,</span>  <span class="mf">0.00088609</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00209225</span><span class="p">,</span>  <span class="mf">0.00341286</span><span class="p">,</span>  <span class="mf">0.00403736</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00360165</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0025662</span> <span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00442059</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00286324</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00441705</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00248354</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00311305</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.0017566</span> <span class="p">,</span> <span class="o">-</span><span class="mf">0.00094437</span><span class="p">,</span>  <span class="mf">0.00274204</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00165205</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00576063</span><span class="p">,</span>
+       <span class="o">-</span><span class="mf">0.00485601</span><span class="p">,</span>  <span class="mf">0.00124242</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00536304</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00042135</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00091981</span><span class="p">,</span>
+        <span class="mf">0.00247618</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0041995</span> <span class="p">,</span> <span class="o">-</span><span class="mf">0.00123214</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00465355</span><span class="p">,</span>  <span class="mf">0.00184935</span><span class="p">],</span>
+      <span class="n">dtype</span><span class="o">=</span><span class="n">float32</span><span class="p">)</span>
+</code></pre></div>
+</code></pre>
+<p>View words that are most similar to 'python':</p>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="s1">'python'</span><span class="p">)</span>
+</code></pre></div>
+</code></pre>
+<pre><code class="language-py"><div class="highlight" data-lang="py"><pre><code><span class="p">[(</span><span class="s1">'revision'</span><span class="p">,</span> <span class="mf">0.3588007390499115</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'system'</span><span class="p">,</span> <span class="mf">0.35286271572113037</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'feature'</span><span class="p">,</span> <span class="mf">0.33182504773139954</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'integer'</span><span class="p">,</span> <span class="mf">0.3286311626434326</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'systems'</span><span class="p">,</span> <span class="mf">0.3157789707183838</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="mf">0.3120567798614502</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'numbers'</span><span class="p">,</span> <span class="mf">0.30488497018814087</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'supports'</span><span class="p">,</span> <span class="mf">0.29797300696372986</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'language'</span><span class="p">,</span> <span class="mf">0.28043025732040405</span><span class="p">),</span>
+ <span class="p">(</span><span class="s1">'major'</span><span class="p">,</span> <span class="mf">0.2673966884613037</span><span class="p">)]</span>
+</code></pre></div>
+</code></pre>
+<p>Some other resources: <a href="https://stackabuse.com/implementing-word2vec-with-gensim-library-in-python/">stackabuse</a>, <a href="https://skymind.ai/wiki/word2vec#foreign">skymind</a> and <a href="https://code.google.com/archive/p/word2vec/">google code</a></p>
+<p><br /><br /><br /></p>
+<p>Reference:</p>
+<ul>
+<li><a href="http://web.stanford.edu/class/cs224n/">Deep Learning for Natural Language Processing</a>, Standford University</li>
+</ul>
+
+  </div>
+</article>
+    </main>
+  </div>
+  <div id="mask" hidden><img id="mask-image" alt=""></div>
+  <script src="/js/site.js" defer></script>
+  <script src="/js/search.js" defer></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "ams" },
+                       options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
