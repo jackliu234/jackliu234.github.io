@@ -5,10 +5,8 @@ description: Notes from study and work, and photos from the road.
 url: https://rliu6.net          # used for the feed and sitemap
 cname: rliu6.net                # emits a CNAME file for GitHub Pages
 
-# Top navigation (label -> url), shown after the cat icon. About, Cat, search and the
-# dark/light switch are icons in templates/base.html.
-nav:
-  - { label: Blog,    url: / }
+home: about                     # content/about.md is the home page (rliu6.net/); the blog is at /blog/
+
 
 # Optional Google Analytics 4 measurement id (only injected in production builds)
 analytics: ""

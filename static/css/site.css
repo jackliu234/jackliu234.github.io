@@ -12,9 +12,6 @@
 @font-face { font-family: "LXGW WenKai"; font-weight: 400; font-display: swap;
   src: url("../fonts/LXGWWenKai.woff2") format("woff2");
   unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
-/* Garamond is only used for the BLOG label, so it is subset to basic Latin (U+0020-007E) */
-@font-face { font-family: "Garamond"; font-weight: 400; font-display: swap;
-  src: url("../fonts/Garamond-Regular.woff2") format("woff2"); }
 
 /* ---------------------------------------------------------------- tokens */
 :root {
@@ -39,7 +36,6 @@
   --syn-title: #83b917;
   --serif: "Newsreader", "LXGW WenKai", Georgia, "Times New Roman", serif;
   --display: "Marcellus SC", "Newsreader", "LXGW WenKai", Georgia, serif;
-  --nav: "Garamond", "EB Garamond", Georgia, serif;
   --mono: Monaco, Menlo, Consolas, "Courier New", "LXGW WenKai", monospace;
   color-scheme: light;
 }
@@ -103,12 +99,7 @@ button { font: inherit; color: inherit; }
 .logo-link { display: block; flex: 0 0 auto; line-height: 0; border-radius: 50%; }
 .logo-link img { display: block; width: var(--logo); height: var(--logo); border-radius: 50%; object-fit: cover; }
 .nav { display: flex; align-items: center; gap: var(--hgap); min-width: 0; }
-.nav-link {
-  font-family: var(--nav); font-size: 1.5em; line-height: 1; text-transform: uppercase;
-  /* the capitals sit above the centre of the link box (font metrics);
-     nudge the label so the middle of the letters lines up with the icons */
-  position: relative; top: 0.5px;
-}
+.icon-btn.book-link svg { width: calc(var(--icon) * 1.25); }   /* the open book is wider than tall */
 .icon-btn {
   display: grid; place-items: center; flex: 0 0 auto; width: auto; height: 34px; padding: 0;
   border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 50%;
@@ -279,7 +270,6 @@ body.no-scroll { overflow: hidden; }
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 800px) {
   .site-header { --hgap: 16px; --icon: 14px; --logo: 24px; justify-content: center; padding-top: 24px; }
-  .nav-link { font-size: 1.3em; }
   main.container { margin-top: 1em; }
   .post, .archive, .search-panel, .album { margin-top: 1.5em; }
   .post-title { font-size: 26px; }

@@ -26,7 +26,7 @@ Settings → Pages → Build and deployment → Source: **GitHub Actions**; cust
 
 | Path | What |
 | --- | --- |
-| `site.yml` | title (browser tab), author, top navigation, URL, custom domain, analytics id |
+| `site.yml` | title (browser tab), author, home page (`home`), URL, custom domain, analytics id |
 | `content/<name>.md` | a standalone page, served at `/<name>/` (e.g. `about.md` → `/about/`) |
 | `content/published/YYYY/MM/<slug>.md` | a post, served at `/YYYY/MM/<slug>/` |
 | `content/published/YYYY/MM/<slug>/` | that post's images; reference them by file name only |

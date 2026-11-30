@@ -8,7 +8,7 @@
                                move a post (its .md and its image folder) between the two folders
 
 Layout of the source tree:
-    site.yml                   site-wide settings (title, nav, url, ...)
+    site.yml                   site-wide settings (title, home page, url, ...)
     content/<name>.md          extra standalone pages  -> /<name>/
     content/published/**.md    posts                    -> /<path-without-.md>/
     content/published/**/<f>   post assets (images...)  -> copied to the same relative path
@@ -49,6 +49,7 @@ from pygments.util import ClassNotFound
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
+BLOG_URL = "/blog/"                    # the blog list (the home page is set by `home` in site.yml)
 POSTS = CONTENT / "published"          # built into the site
 UNPUBLISHED = CONTENT / "unpublished"  # kept, but not built
 PHOTOS = ROOT / "photos"
@@ -507,10 +508,13 @@ def build(dev: bool = False, log=print) -> float:
             link_or_copy(CACHE / "photos" / p.folder / "large" / f"{p.name}.jpg", tmp / p.large.lstrip("/"))
 
     # pages: the blog list is the home page; content/<name>.md becomes /<name>/
-    write("/", "archive.html", years=years)
+    write(BLOG_URL, "archive.html", years=years)
+    home = str(site.get("home") or "")   # content/<home>.md is served at "/" instead of /<home>/
+    pages = []
     for path in sorted(CONTENT.glob("*.md")):
-        pg = render_md(path, f"/{path.stem}/", *read_markdown(path))
+        pg = render_md(path, "/" if path.stem == home else f"/{path.stem}/", *read_markdown(path))
         write(pg.url, "page.html", page=pg)
+        pages.append(pg.url)
     for p in posts:
         write(p.url, "post.html", page=p)
     for a in albums:
@@ -544,7 +548,7 @@ def build(dev: bool = False, log=print) -> float:
     feed.append("</feed>")
     (tmp / "atom.xml").write_text("\n".join(feed), encoding="utf-8")
 
-    urls = ["/"] + [p.url for p in posts] + [a.url for a in listed_albums]
+    urls = pages + [BLOG_URL] + [p.url for p in posts] + [a.url for a in listed_albums + [a for a in albums if a.page]]
     (tmp / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(f"<url><loc>{base}{u}</loc></url>" for u in urls) + "\n</urlset>\n", encoding="utf-8")
