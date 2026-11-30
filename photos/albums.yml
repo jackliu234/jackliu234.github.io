@@ -31,5 +31,9 @@
   page: /cat/
   by_year: true
   unlisted: true
-  dates:
+  dates:                             # photos with no capture date: placed by hand
     # 01BD5551-788E-4393-B9BC-CD94CEF637B1_1_105_c.jpeg: 2021-06-01
+    3E70BF19-E939-46AA-9157-4ACA5EF2DD52_1_105_c.jpeg: 2026-01-01
+    ABE25D58-03B6-4CC1-851C-635893F7A65C_1_105_c.jpeg: 2026-01-01
+    C4FFCD2A-7344-41BB-A589-4797AA087613_1_105_c.jpeg: 2026-01-01
+    EFE4B199-650A-429B-9193-4372AE0ED154_1_105_c.jpeg: 2026-01-01
