@@ -239,6 +239,7 @@ main.searching > :not(.search-panel) { display: none; }
 /* photo posts sit in the same 700px column as the title, so the photos line up with it on both sides */
 .album { max-width: 700px; margin: 3em auto; }
 .album .post-info { margin-bottom: 1.5em; }
+.album > p { margin: 0 0 2em; }        /* album description, e.g. the line on the Cat page */
 .photo-group + .photo-group { margin-top: 2.5em; }
 .photo-group:first-child .group-title { margin-top: 0; }
 .group-title { margin: 0 0 0.6em; font-size: 1.5em; }

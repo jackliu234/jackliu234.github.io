@@ -29,6 +29,7 @@
 - slug: cat
   title: Cat
   page: /cat/
+  description: "桃桃虎 was borned on December 13, 2020 in Tulsa, Oklahoma. He is behind on his rent for 6 years."
   by_year: true
   unlisted: true
   dates:                             # photos with no capture date: placed by hand
