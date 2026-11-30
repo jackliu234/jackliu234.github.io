@@ -1,8 +1,0 @@
-.venv/
-public/
-public.tmp/
-public.old/
-.cache/
-.DS_Store
-__pycache__/
-fonts-src/
