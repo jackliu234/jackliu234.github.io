@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.plain_title }} · {{ site.title }}{% endif %}{% endblock %}
 {% block content %}
-<article class="post">{# standalone pages (About) show no heading; the title stays in the browser tab #}
+<article class="post page">{# standalone pages (About) show no heading; the title stays in the browser tab #}
   <div class="post-content">{{ page.body_html | safe }}</div>
 </article>
 {% endblock %}

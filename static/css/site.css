@@ -137,6 +137,7 @@ main.container { margin: 2em 0 4em; min-height: 50vh; }
 
 /* ---------------------------------------------------------------- post */
 .post { max-width: 700px; margin: 3em auto; }
+.post.page { margin-top: 0; }   /* standalone pages (About) have no heading, so start closer to the header */
 .post-title { margin: 0 0 0.4em; font-size: 32px; color: var(--fg); }
 .post-info { color: var(--muted); font-size: 15px; margin-bottom: 2em; }
 

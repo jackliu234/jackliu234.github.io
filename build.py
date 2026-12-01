@@ -446,7 +446,8 @@ def build(dev: bool = False, log=print) -> float:
 
     def render_md(path: Path, url: str, fm: dict, body: str) -> Page:
         env: dict = {}
-        body_html = md.render(body, env)
+        # format: html inserts the body as written (for posts that are hand-built HTML, e.g. with charts)
+        body_html = body if fm.get("format") == "html" else md.render(body, env)
         title = str(fm.get("title") or path.stem.replace("-", " ").title())
         return Page(
             source=path, url=url, title=title, date=to_date(fm.get("date")),
